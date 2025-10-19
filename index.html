@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment Scrubber by SWC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Comment Scrubber <span class="by">by SWC</span></h1>
+      <p class="tagline">Paste code, detect comments, choose to keep or remove, then copy in one click</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label for="lang">Detected language</label>
+        <select id="lang">
+          <option value="auto" selected>Auto detect</option>
+          <option value="javascript">JavaScript or TypeScript</option>
+          <option value="python">Python</option>
+          <option value="css">CSS</option>
+          <option value="html">HTML</option>
+          <option value="java">Java</option>
+          <option value="shell">Shell or Bash</option>
+          <option value="c">C or C++</option>
+        </select>
+        <button id="detectBtn" class="btn">Re-detect</button>
+      </div>
+
+      <div class="row">
+        <button id="keepBtn" class="btn secondary" title="Show code with comments kept">Keep comments</button>
+        <button id="removeBtn" class="btn danger" title="Remove safe comments only">Remove comments</button>
+        <button id="copyBtn" class="btn success" title="Copy output to clipboard">Copy output</button>
+        <button id="sampleBtn" class="btn ghost" title="Load a mixed sample">Load sample</button>
+      </div>
+
+      <div id="riskBanner" class="banner hidden">
+        <strong>Heads up</strong> Mixed or complex document detected. Choose the exact language before removing comments to avoid breaking the code.
+      </div>
+    </section>
+
+    <main class="panes">
+      <div class="pane">
+        <h3>Input</h3>
+        <textarea id="codeInput" spellcheck="false" placeholder="Paste your code here"></textarea>
+      </div>
+      <div class="pane">
+        <h3>Output</h3>
+        <textarea id="codeOutput" spellcheck="false" placeholder="Processed code will appear here"></textarea>
+      </div>
+    </main>
+
+    <section class="meta">
+      <div>
+        <h4>Detected comments</h4>
+        <ul id="commentsList"></ul>
+      </div>
+      <div>
+        <h4>Summary</h4>
+        <pre id="summary"></pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Comment Scrubber by SWC. No tracking. All processing happens in your browser.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
